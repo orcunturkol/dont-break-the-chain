@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Don't Break the Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FBF6EC;
+    --ink: #221C14;
+    --ink-soft: #8C8173;
+    --hairline: #E8E0D1;
+    --cell-empty: #F0E8D8;
+    --cell-border: #DBD1BF;
+    --cell-future: #ECE5D7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(rgba(34,28,20,.035) 1px, transparent 1px);
+    background-size: 22px 22px;
+    min-height: 100vh;
+  }
+  button { font-family: inherit; }
+  button:active { transform: translateY(1px); }
+  ::selection { background: #F76B15; color: #fff; }
+  /* slimmer scrollbar for the year grid */
+  div::-webkit-scrollbar { height: 9px; }
+  div::-webkit-scrollbar-thumb { background: var(--cell-border); border-radius: 9px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="20" fill="#221C14"/>
+      <rect x="30" y="33" width="22" height="22" rx="7" fill="none" stroke="#F76B15" stroke-width="6"/>
+      <rect x="48" y="45" width="22" height="22" rx="7" fill="none" stroke="#0EA5A4" stroke-width="6"/>
+    </svg>
+  </template>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="src/utils.jsx"></script>
+  <script type="text/babel" src="src/confetti.jsx"></script>
+  <script type="text/babel" src="src/calendar.jsx"></script>
+  <script type="text/babel" src="src/habitcard.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+</body>
+</html>
